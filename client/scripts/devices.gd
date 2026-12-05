@@ -32,8 +32,34 @@ func _ready():
 	Logger.log("Devices array populated", "status_change", "ALL_DEVICES")
 	update_desktop_displays()
 
-func _process(_delta):
-	pass
+@onready var hover_label: RichTextLabel = get_node(^"../HoverLabel")
+var last_hovered_cell: Vector2i = Vector2i(-1, -1)
+
+func _process(_delta: float) -> void:
+	if not tile_set:
+		return
+	var global_mouse_pos := get_global_mouse_position()
+	var local_mouse_pos := to_local(global_mouse_pos)
+	var current_cell := local_to_map(local_mouse_pos)
+	
+	if (current_cell != last_hovered_cell) && hover_label:
+		_on_cell_hover_changed(current_cell)
+		last_hovered_cell = current_cell
+
+func _on_cell_hover_changed(cell: Vector2i) -> void:
+	var source_id := get_cell_source_id(cell)
+	if source_id == -1:
+		hover_label.clear()
+		return
+		
+	var name = device_coordinates[cell]
+	if name:
+		var device = find_device_by_name(name)
+		hover_label.clear()
+		hover_label.add_text(device.name)
+		if device.user != "none":
+			hover_label.add_text("\n" + "user: " + device.user)
+		print(inst_to_dict(find_device_by_name(name)))
 
 func populate_blank_desktops() -> Array:
 	# Called by ready()

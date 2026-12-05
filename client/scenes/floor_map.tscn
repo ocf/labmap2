@@ -301,6 +301,18 @@ metadata/_edit_lock_ = true
 [node name="HttpGetLabHours" type="HTTPRequest" parent="Clock"]
 script = ExtResource("13_1la2h")
 
+[node name="HoverLabel" type="RichTextLabel" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -976.0
+offset_top = 408.0
+offset_right = -696.0
+offset_bottom = 461.0
+grow_vertical = 0
+pivot_offset = Vector2(1, 39)
+scroll_active = false
+
 [connection signal="result_ready" from="Devices/HTTPRequestNode" to="Devices" method="_on_http_request_node_result_ready"]
 [connection signal="timeout" from="Update_Timer" to="." method="_on_update_timer_timeout"]
 [connection signal="timeout" from="Update_Timer" to="Devices" method="_on_update_timer_timeout"]
